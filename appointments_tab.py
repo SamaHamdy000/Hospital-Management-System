@@ -21,17 +21,17 @@ class AppointmentsTab(tk.Frame):
         self._build_ui()
         self._load_table()
 
-    # ── Layout ──────────────────────────────────────────────────────────────
+    
 
     def _build_ui(self):
-        # ── Header ──
+      
         hdr = tk.Frame(self, bg=COLORS["bg"])
         hdr.pack(fill="x", padx=20, pady=(18, 6))
 
         tk.Label(hdr, text="📅  Appointment management", font=FONT_TITLE,
                     bg=COLORS["bg"], fg=COLORS["text"]).pack(side="left")
 
-        # Search
+      
         sf = tk.Frame(hdr, bg=COLORS["bg"])
         sf.pack(side="right")
         tk.Label(sf, text="🔍", font=("Arial", 14),
@@ -79,11 +79,10 @@ class AppointmentsTab(tk.Frame):
         ]
         self._table = StyledTable(tbl_card, cols, on_select=self._on_select)
 
-        # Tag colours per status
         for status, color in STATUS_COLORS.items():
             self._table.tree.tag_configure(status, foreground=color)
 
-        # ── Form card ──
+       
         form_card = card(self)
         form_card.pack(fill="x", padx=20, pady=(4, 16))
 
@@ -106,7 +105,7 @@ class AppointmentsTab(tk.Frame):
         self._f_date.set("2025-05-15")
         self._f_time.set("09:00")
 
-        # ── Buttons ──
+       
         btn_row = tk.Frame(form_card, bg=COLORS["card"])
         btn_row.grid(row=6, column=0, columnspan=6, pady=(4, 12), padx=8)
 
@@ -119,7 +118,6 @@ class AppointmentsTab(tk.Frame):
             action_button(btn_row, text, color, cmd, width=14).pack(
                 side="left", padx=6)
 
-    # ── Data ────────────────────────────────────────────────────────────────
 
     def _load_table(self, *_):
         q = self._search_var.get().strip()
@@ -134,7 +132,7 @@ class AppointmentsTab(tk.Frame):
                         a.date, a.time, a.status, a.notes),
             )
 
-        # Update stats pills
+        
         s = appt_store.stats()
         for key, lbl in self._stat_labels.items():
             lbl.configure(text=str(s.get(key, 0)))
@@ -154,7 +152,7 @@ class AppointmentsTab(tk.Frame):
         self._f_status.set(a.status)
         self._f_notes.set(a.notes)
 
-    # ── CRUD ────────────────────────────────────────────────────────────────
+   
 
     def _get_form(self):
         return (
